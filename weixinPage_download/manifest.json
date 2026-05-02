@@ -27,7 +27,14 @@
     "clipboardWrite",
     "notifications"
   ],
-  "host_permissions": ["https://mp.weixin.qq.com/*"],
+  "host_permissions": [
+    "https://mp.weixin.qq.com/*",
+    "https://mmbiz.qpic.cn/*",
+    "https://mmbiz.qlogo.cn/*",
+    "https://res.wx.qq.com/*",
+    "https://read.html5.qq.com/*",
+    "<all_urls>"
+  ],
   "background": {
     "service_worker": "background.js"
   },
