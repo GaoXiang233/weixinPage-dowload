@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "微信文章保存器",
-  "version": "1.0",
-  "description": "保存微信公众号文章内容到本地文件，支持一键保存文章内容和图片",
+  "version": "2.0",
+  "description": "保存微信公众号文章内容到本地文件，支持多格式导出、页面净化、离线文库管理等功能",
   "icons": {
     "16": "icons/icon1.png",
     "32": "icons/icon2.png",
@@ -16,12 +16,16 @@
       "32": "icons/icon2.png",
       "48": "icons/icon3.png",
       "128": "icons/icon4.png"
-    }
+    },
+    "default_popup": "popup.html"
   },
   "permissions": [
     "activeTab",
     "scripting", 
-    "downloads"
+    "downloads",
+    "storage",
+    "clipboardWrite",
+    "notifications"
   ],
   "host_permissions": ["https://mp.weixin.qq.com/*"],
   "background": {
@@ -29,7 +33,8 @@
   },
   "content_scripts": [{
     "matches": ["https://mp.weixin.qq.com/*"],
-    "js": ["content.js"]
+    "js": ["content.js"],
+    "css": ["styles.css"]
   }],
   "author": "Ayoung",
   "homepage_url": "https://github.com/Bor-Yau/weixinPage-dowload",

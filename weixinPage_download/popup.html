@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微信文章保存器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup-body">
+  <div class="popup-container">
+    <!-- 头部 -->
+    <header class="popup-header">
+      <div class="header-title">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        <span>微信文章保存器</span>
+      </div>
+      <div class="header-version">v2.0</div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="popup-main">
+      <!-- 状态区域 -->
+      <div id="status-section" class="status-section">
+        <div id="status-indicator" class="status-indicator status-idle"></div>
+        <span id="status-text">准备就绪</span>
+      </div>
+
+      <!-- 操作按钮区 -->
+      <div class="action-section">
+        <div class="action-group">
+          <h3 class="section-title">保存选项</h3>
+          
+          <!-- 导出格式选择 -->
+          <div class="option-group">
+            <label class="option-label">导出格式</label>
+            <div class="format-options">
+              <label class="format-option">
+                <input type="radio" name="format" value="html" checked>
+                <span>HTML</span>
+              </label>
+              <label class="format-option">
+                <input type="radio" name="format" value="txt">
+                <span>TXT</span>
+              </label>
+              <label class="format-option">
+                <input type="radio" name="format" value="pdf">
+                <span>PDF</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 页面净化选项 -->
+          <div class="option-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="purify-content" checked>
+              <span>净化页面（移除广告、冗余元素）</span>
+            </label>
+          </div>
+
+          <!-- 保存图片选项 -->
+          <div class="option-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="save-images" checked>
+              <span>保存图片到本地</span>
+            </label>
+          </div>
+
+          <!-- 自定义命名 -->
+          <div class="option-group">
+            <label class="option-label">自定义文件名</label>
+            <input type="text" id="custom-filename" placeholder="留空使用文章标题" class="input-field">
+          </div>
+
+          <!-- 分类归档 -->
+          <div class="option-group">
+            <label class="option-label">分类归档</label>
+            <select id="category-select" class="select-field">
+              <option value="">无分类</option>
+              <option value="技术">技术</option>
+              <option value="生活">生活</option>
+              <option value="职场">职场</option>
+              <option value="学习">学习</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 主要操作按钮 -->
+        <div class="button-group">
+          <button id="save-btn" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 12v7H5v-7H3v7c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zm-6 .67l2.59-2.58L17 11.5l-5 5-5-5 1.41-1.41L11 12.67V3h2z"/>
+            </svg>
+            保存文章
+          </button>
+          
+          <button id="copy-btn" class="btn btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+            复制全文
+          </button>
+        </div>
+      </div>
+
+      <!-- 离线文库区 -->
+      <div class="library-section">
+        <div class="section-header">
+          <h3 class="section-title">离线文库</h3>
+          <button id="refresh-library" class="btn-icon-only" title="刷新">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+            </svg>
+          </button>
+        </div>
+        <div id="library-list" class="library-list">
+          <div class="empty-state">暂无已保存文章</div>
+        </div>
+      </div>
+
+      <!-- 操作指引 -->
+      <div class="help-section">
+        <details class="help-details">
+          <summary class="help-summary">使用说明</summary>
+          <div class="help-content">
+            <ol>
+              <li>打开任意微信公众号文章页面</li>
+              <li>选择导出格式（HTML/TXT/PDF）</li>
+              <li>可选择是否净化页面、保存图片</li>
+              <li>可自定义文件名和分类</li>
+              <li>点击"保存文章"按钮即可</li>
+              <li>已保存的文章可在"离线文库"中查看</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <!-- 进度条 -->
+    <div id="progress-container" class="progress-container hidden">
+      <div class="progress-label">保存进度</div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <div id="progress-text" class="progress-text">准备中...</div>
+    </div>
+
+    <!-- 通知消息 -->
+    <div id="notification" class="notification hidden">
+      <div class="notification-icon"></div>
+      <span id="notification-text"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
